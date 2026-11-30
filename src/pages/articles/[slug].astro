@@ -29,3 +29,53 @@ const { Content } = await render(article);
     </div>
   </article>
 </BaseLayout>
+
+<style>
+  @media print {
+    :global(.site-header),
+    :global(.site-footer),
+    :global(.skip-link),
+    .back-link {
+      display: none;
+    }
+
+    :global(body) {
+      background: white;
+      color: black;
+    }
+
+    :global(main.shell),
+    .post {
+      width: auto;
+      max-width: none;
+      margin: 0;
+    }
+
+    .post-header {
+      padding-top: 0;
+    }
+
+    .post h1 {
+      font-size: 22pt;
+    }
+
+    .prose {
+      font-size: 11pt;
+    }
+
+    .prose :global(pre) {
+      background: transparent !important;
+      color: black !important;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+
+    .prose :global(pre span) {
+      color: inherit !important;
+    }
+
+    .prose :global(img) {
+      break-inside: avoid;
+    }
+  }
+</style>
