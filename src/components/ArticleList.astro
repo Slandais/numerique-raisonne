@@ -1,0 +1,23 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { articlePath, formatArticleDate } from '../lib/articles';
+
+interface Props {
+  articles: CollectionEntry<'articles'>[];
+}
+
+const { articles } = Astro.props;
+---
+{articles.length ? (
+  <ul class="article-list" role="list">
+    {articles.map(({ id, data }) => (
+      <li>
+        <time datetime={data.publishedAt.toISOString()}>{formatArticleDate(data.publishedAt)}</time>
+        <div>
+          <h3><a href={articlePath(id)}>{data.title}</a></h3>
+          <p>{data.description}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+) : <p>Les premiers articles seront bientôt disponibles.</p>}

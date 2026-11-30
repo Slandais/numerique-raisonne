@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://numerique-raisonne.fr/sitemap-index.xml

@@ -1,0 +1,52 @@
+---
+import { siteName } from '../lib/site';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const pageTitle = title ? `${title} | ${siteName}` : siteName;
+const pathname = Astro.url.pathname.replace(/\/?$/, '/');
+const canonical = new URL(pathname, Astro.site);
+const onArticles = pathname.startsWith('/articles/');
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={siteName} href="/rss.xml" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="fr_FR" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <header class="shell site-header">
+      <a class="wordmark" href="/" aria-current={Astro.url.pathname === '/' ? 'page' : undefined}>
+        <span class="mark" aria-hidden="true"></span>
+        {siteName}
+      </a>
+      <nav aria-label="Navigation principale">
+        <a class:list={['nav-link', { active: onArticles }]} href="/articles/" aria-current={canonical.pathname === '/articles/' ? 'page' : undefined}>
+          Articles
+        </a>
+      </nav>
+    </header>
+    <main id="contenu" class="shell" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="shell site-footer">
+      <a class="wordmark" href="/">{siteName}</a>
+      <a href="/rss.xml">Flux RSS</a>
+    </footer>
+  </body>
+</html>

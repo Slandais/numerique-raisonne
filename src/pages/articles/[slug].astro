@@ -1,0 +1,31 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatArticleDate, getPublishedArticles } from '../../lib/articles';
+
+export async function getStaticPaths() {
+  const articles = await getPublishedArticles();
+
+  return articles.map((article) => ({
+    params: { slug: article.id },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const { title, description, publishedAt } = article.data;
+const { Content } = await render(article);
+---
+<BaseLayout title={title} description={description}>
+  <article class="post">
+    <header class="post-header">
+      <a class="back-link" href="/articles/">Tous les articles</a>
+      <time datetime={publishedAt.toISOString()}>{formatArticleDate(publishedAt)}</time>
+      <h1>{title}</h1>
+      <p>{description}</p>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

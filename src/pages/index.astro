@@ -1,0 +1,24 @@
+---
+import ArticleList from '../components/ArticleList.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPublishedArticles } from '../lib/articles';
+import { siteDescription } from '../lib/site';
+
+const articles = (await getPublishedArticles()).slice(0, 3);
+---
+<BaseLayout description={siteDescription}>
+  <section class="hero">
+    <div>
+      <h1>Choisir son <em>numérique.</em></h1>
+      <p>{siteDescription}</p>
+      <a class="button" href="/articles/">Lire les articles</a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+  </section>
+  <section class="journal" aria-labelledby="derniers-articles">
+    <h2 id="derniers-articles">Derniers articles</h2>
+    <ArticleList articles={articles} />
+  </section>
+</BaseLayout>

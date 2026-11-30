@@ -1,0 +1,17 @@
+---
+import ArticleList from '../../components/ArticleList.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPublishedArticles } from '../../lib/articles';
+
+const articles = await getPublishedArticles();
+const description = 'Tous les articles sur les usages numériques et la durée de vie des équipements.';
+---
+<BaseLayout title="Articles" description={description}>
+  <section class="page-heading">
+    <h1>Articles</h1>
+  </section>
+  <section aria-labelledby="tous-les-articles">
+    <h2 class="visually-hidden" id="tous-les-articles">Tous les articles</h2>
+    <ArticleList articles={articles} />
+  </section>
+</BaseLayout>
