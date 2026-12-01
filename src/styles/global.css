@@ -4,7 +4,6 @@
   --ink: #202b25;
   --muted: #515e55;
   --forest: #263c32;
-  --leaf: #e4efbb;
   --line: #d4d9cd;
   --serif: Georgia, 'Times New Roman', serif;
   font-family: system-ui, sans-serif;
@@ -72,71 +71,11 @@ h1, h2, h3 {
 .nav-link { text-decoration: none; }
 .nav-link:is(:hover, .active) { text-decoration: underline; }
 
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 2rem;
-  margin-top: clamp(1.75rem, 5vw, 4rem);
-  color: var(--paper);
-  background: var(--forest);
-  padding: clamp(1.5rem, 6vw, 5rem);
-}
-
-.hero h1 {
-  max-width: 9ch;
-  font-size: clamp(2.55rem, 7.5vw, 6.4rem);
-  letter-spacing: -0.055em;
-  line-height: 0.99;
-}
-
-.hero h1 em { color: var(--leaf); }
-
-.hero p {
-  max-width: 37ch;
-  margin: 1.35rem 0 1.65rem;
-  font-size: clamp(1rem, 1.75vw, 1.18rem);
-}
-
-.button {
-  display: inline-block;
-  padding: 0.7rem 1.05rem;
-  color: var(--forest);
-  background: var(--leaf);
-  font-weight: 650;
-  text-decoration: none;
-}
-
-.button:hover { text-decoration: underline; }
-.button:focus-visible { outline-color: var(--leaf); }
-
-.hero-art {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  max-width: 22rem;
-  aspect-ratio: 1;
-  justify-self: end;
-  transform: rotate(-12deg);
-  border-block: 1px solid #81967f;
-}
-
-.hero-art span {
-  grid-area: 1 / 1;
-  width: 57%;
-  height: 82%;
-  border: 1px solid var(--leaf);
-  border-radius: 50%;
-}
-
-.hero-art span:first-child { transform: rotate(-46deg); }
-.hero-art span:last-child { transform: rotate(46deg); }
-
 .journal {
   margin-block: clamp(2.5rem, 7vw, 5rem);
 }
 
-.journal h2 { font-size: clamp(2rem, 4vw, 3rem); }
+.journal h1 { font-size: clamp(2rem, 4vw, 3rem); }
 
 .article-list {
   padding: 0;
@@ -155,9 +94,9 @@ h1, h2, h3 {
 
 time { color: var(--muted); }
 
-.article-list h3 { font-size: clamp(1.45rem, 3vw, 2rem); }
-.article-list h3 a { text-decoration: none; }
-.article-list h3 a:hover { text-decoration: underline; }
+.article-list .article-title { font-size: clamp(1.45rem, 3vw, 2rem); }
+.article-list .article-title a { text-decoration: none; }
+.article-list .article-title a:hover { text-decoration: underline; }
 .article-list p { margin: 0.45rem 0 0; }
 
 .page-heading, .post-header {
@@ -216,11 +155,6 @@ time { color: var(--muted); }
   inset: 0.75rem auto auto 0.75rem;
   padding: 0.5rem;
   background: var(--paper);
-}
-
-@media (max-width: 43rem) {
-  .hero { grid-template-columns: 1fr; }
-  .hero-art { display: none; }
 }
 
 @media (max-width: 35rem) {
