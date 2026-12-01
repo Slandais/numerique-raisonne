@@ -11,3 +11,4 @@ Navigateurs à comparer
 - Ladybird
 - Falkon
 - Midori
+- Epiphany
